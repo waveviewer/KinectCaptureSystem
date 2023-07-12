@@ -22,5 +22,9 @@ sudo apt-get update && \
 
 https://github.com/juancarlosmiranda/azure_kinect_notes 
 
+``` bash
+./install_azure.sh
+```
+
 
 
