@@ -27,4 +27,12 @@ https://github.com/juancarlosmiranda/azure_kinect_notes
 ```
 
 
+# Kernel32 dll alternative
 
+Since only one function `GetPrivateProfileString()` is imported from kernel32.dll to load config.ini.
+
+Use crossplatform package `ini-parser-netstandard==2.5.2` and reimplement the function `GetINIString()`.
+
+```
+dotnet add package ini-parser-netstandard --version 2.5.2
+```

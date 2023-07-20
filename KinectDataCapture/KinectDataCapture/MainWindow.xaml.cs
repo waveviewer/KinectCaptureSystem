@@ -21,6 +21,8 @@ using System.Threading;
 using System.Net;
 using System.Net.Sockets;
 using System.Data.SqlTypes;
+using IniParser;
+using IniParser.Model;
 
 namespace KinectDataCapture
 {
@@ -71,15 +73,32 @@ namespace KinectDataCapture
         public MyCommand PressFinishProjectCommand { get; set; }
         public MyCommand PressTransCommand { get; set; }
 
-        [DllImport("Kernel32")]
-        private static extern int GetPrivateProfileString(string lpAppName, string lpKeyName, string lpDefalt, StringBuilder lpReturnedString, int nSize, string lpFileName);
+        // [DllImport("Kernel32")]
+        // private static extern int GetPrivateProfileString(string lpAppName, string lpKeyName, string lpDefalt, StringBuilder lpReturnedString, int nSize, string lpFileName);
+
+        // private string GetINIString(string lappname, string key, string path)
+        // {
+        //     StringBuilder temp = new StringBuilder();
+        //     GetPrivateProfileString(lappname, key, "Empty", temp, 255, path);
+        //     return temp.ToString();
+        // }
 
         private string GetINIString(string lappname, string key, string path)
         {
-            StringBuilder temp = new StringBuilder();
-            GetPrivateProfileString(lappname, key, "Empty", temp, 255, path);
-            return temp.ToString();
+            // GetPrivateProfileString(lappname, key, "Empty", temp, 255, path);
+            var parser = new FileIniDataParser();
+            IniData data = parser.ReadFile(path);
+            string temp = data[lappname][key];
+            if(temp == null)
+            {
+                Console.WriteLine("Error: can't find the key");
+                return "Empty";
+            } else {
+                Console.WriteLine("Find the key");
+                return temp;
+            }
         }
+
         private void SaveRGB(string rawfile, string dstfile, int width, int height, bool isBGRA = true)
         {
             byte[] srcdata = File.ReadAllBytes(rawfile);
@@ -518,9 +537,6 @@ namespace KinectDataCapture
             images.Add(Image4);
             images.Add(Image5);
             images.Add(Image6);
-            //string datestring = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-            //Basepath1 = @"G:\Datas\" + datestring;
-            //Basepath2 = @"H:\Datas\" + datestring;
             int count = Device.GetInstalledCount();
             if (count == 0)
             {
@@ -586,13 +602,8 @@ namespace KinectDataCapture
             {
                 foreach (KinectViewModel model in viewModels)
                 {
-                    //model.isPreviewing = false;
                     model.StopPreview();
                 }
-                //foreach (KinectViewModel model in viewModels)
-                //{
-                //    model.StopCamera();
-                //}
                 buttonPreview.Content = "开始预览";
                 ispreview = false;
             }
@@ -628,25 +639,6 @@ namespace KinectDataCapture
 
         private void StartCapture()
         {
-            //if (!isgrabing)
-            //{
-            //    foreach (KinectViewModel model in viewModels)
-            //    {
-            //        model.StartCapture();
-            //    }
-            //    buttonCapture.Content = "停止采集";
-            //    isgrabing = true;
-            //}
-            //else
-            //{
-            //    foreach (KinectViewModel model in viewModels)
-            //    {
-            //        model.StopCapture();
-            //    }
-            //    buttonCapture.Content = "开始采集";
-            //    isgrabing = false;
-            //}
-
             foreach (KinectViewModel model in viewModels)
             {
                 model.StopCapture();
