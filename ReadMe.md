@@ -50,3 +50,4 @@ dotnet add package ini-parser-netstandard --version 2.5.2
 ```
 
 
+# Config.ini 

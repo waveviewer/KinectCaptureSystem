@@ -80,12 +80,12 @@ namespace KinectDataCapture
             string temp = data[lappname][key];
             if (temp == null)
             {
-                Console.WriteLine("Error: can't find the key");
+                Console.WriteLine("Error: can't find the key " + key);
                 return "Empty";
             }
             else
             {
-                Console.WriteLine("Find the key" + key);
+                Console.WriteLine("Find [" + key + "]: " + temp);
                 return temp;
             }
         }
@@ -220,14 +220,14 @@ namespace KinectDataCapture
             {
                 model.StartCapture();
             }
-            //this.Dispatcher.Invoke((Action)delegate 
+            //this.Dispatcher.Invoke((Action)delegate
             //{
             //    buttonNew.IsEnabled = false;
             //    buttonPreview.IsEnabled = false;
             //    buttonCapture.IsEnabled = true;
             //    buttonCheckNums.IsEnabled = true;
             //    buttonFinishProject.IsEnabled = true;
-            //});           
+            //});
         }
 
         void RunNet()
@@ -243,6 +243,7 @@ namespace KinectDataCapture
                     IPAddress LocalIP;
                     foreach (IPAddress ip in IPList)
                     {
+
                         if (ip.AddressFamily == AddressFamily.InterNetwork)
                         {
                             LocalIP = ip;
@@ -250,6 +251,7 @@ namespace KinectDataCapture
                         }
                     }
                 }
+
             }
             else
             {
@@ -264,6 +266,7 @@ namespace KinectDataCapture
                         localip = LocalIP.ToString();
                     }
                 }
+
             }
 
 
@@ -280,7 +283,7 @@ namespace KinectDataCapture
             receiveUdpClient = new UdpClient(clientIPEndPoint);
             //backgroundWorkerListener.RunWorkerAsync();
             threadReceive = new Thread(ThreadListen);
-            threadReceive.IsBackground = true;
+            threadReceive.IsBackground = false;
             threadReceive.Start();
             log.WriteLog(string.Format("主监听线程({0})启动", clientIPEndPoint.ToString()));
         }
@@ -288,180 +291,185 @@ namespace KinectDataCapture
         private void ThreadListen()
         {
             IPEndPoint remoteIPEndPoint = new IPEndPoint(IPAddress.Parse(Consoleip), localport);
+            Console.WriteLine("sssss");
+
             while (receive)
-            {
+            {   
+                
                 try
                 {
                     byte[] receiveBytes = receiveUdpClient.Receive(ref remoteIPEndPoint);
                     string message = Encoding.Unicode.GetString(receiveBytes, 0, receiveBytes.Length);
                     string[] splitString = message.Split(',');
                     log.WriteLog(string.Format("{0}:[{1}]", remoteIPEndPoint, message));
+                    Console.WriteLine(message);
                     //if (splitString[0] != "Heart")
                     //{
                     //    log.WriteLog(string.Format("{0}:[{1}]", remoteIPEndPoint, message));
                     //}
 
-                    System.Console.WriteLine("sssss");
-                    //switch (splitString[0])
-                    //{
-                    //    case "shutdown":
-                    //        System.Diagnostics.Process.Start("shutdown", "-s -t 0");
-                    //        break;
-                    //    case "NewTask":
-                    //        //this.Dispatcher.Invoke((Action)delegate {  });
-                    //        int colorflag = 0, depthflag = 0;
-                    //        try
-                    //        {
-                    //            colorflag = Convert.ToInt32(splitString[3]);
-                    //            depthflag = Convert.ToInt32(splitString[4]);
-                    //        }
-                    //        catch { }
-                    //        NewTask(splitString[1], splitString[2], colorflag, depthflag);
-                    //        break;
-                    //    case "StartGrab":
+                    switch (splitString[0])
+                    {
+                       case "shutdown":
+                           System.Diagnostics.Process.Start("shutdown", "-s -t 0");
+                           break;
+                       case "NewTask":
+                           //this.Dispatcher.Invoke((Action)delegate {  });
+                           int colorflag = 0, depthflag = 0;
+                           try
+                           {
+                               colorflag = Convert.ToInt32(splitString[3]);
+                               depthflag = Convert.ToInt32(splitString[4]);
+                           }
+                           catch { }
+                           NewTask(splitString[1], splitString[2], colorflag, depthflag);
+                           break;
+                       case "StartGrab":
 
-                    //            foreach (KinectViewModel model in viewModels)
-                    //            {
-                    //                model.StartCapture();
-                    //            }
-                    //            //buttonCapture.Content = "停止采集";
-                    //            isgrabing = true;
+                               foreach (KinectViewModel model in viewModels)
+                               {
+                                   model.StartCapture();
+                               }
+                               //buttonCapture.Content = "停止采集";
+                               isgrabing = true;
 
-                    //            for (int i = 0; i < viewModels.Count; i++)
-                    //            {
-                    //                string openstatus = string.Empty;
-                    //                string storagestatus = string.Empty;
-                    //                if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                    //                else openstatus = "未打开";
-                    //                if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                    //                else storagestatus = "采集关闭";
-                    //                smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                    //            }
+                               for (int i = 0; i < viewModels.Count; i++)
+                               {
+                                   string openstatus = string.Empty;
+                                   string storagestatus = string.Empty;
+                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                   else openstatus = "未打开";
+                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                   else storagestatus = "采集关闭";
+                                   smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                               }
 
-                    //        break;
-                    //    case "StopGrab":
+                           break;
+                       case "StopGrab":
 
-                    //            foreach (KinectViewModel model in viewModels)
-                    //            {
-                    //                model.StopCapture();
-                    //            }
-                    //            //buttonCapture.Content = "开始采集";
-                    //            isgrabing = false;
+                               foreach (KinectViewModel model in viewModels)
+                               {
+                                   model.StopCapture();
+                               }
+                               //buttonCapture.Content = "开始采集";
+                               isgrabing = false;
 
-                    //            for (int i = 0; i < viewModels.Count; i++)
-                    //            {
-                    //                string openstatus = string.Empty;
-                    //                string storagestatus = string.Empty;
-                    //                if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                    //                else openstatus = "未打开";
-                    //                if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                    //                else storagestatus = "采集关闭";
-                    //                smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                    //            }
+                               for (int i = 0; i < viewModels.Count; i++)
+                               {
+                                   string openstatus = string.Empty;
+                                   string storagestatus = string.Empty;
+                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                   else openstatus = "未打开";
+                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                   else storagestatus = "采集关闭";
+                                   smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                               }
 
-                    //        break;
-                    //    //case "GetPicNum":
-                    //    //    this.Dispatcher.Invoke((Action)delegate
-                    //    //    {
-                    //    //        CheckNum();
-                    //    //    });
-                    //    //    break;
-                    //    //case "Close":
-                    //    //    this.Dispatcher.Invoke((Action)delegate
-                    //    //    {
-                    //    //        try
-                    //    //        {
-                    //    //            Exit();
-                    //    //        }
-                    //    //        catch { }
-                    //    //    });
-                    //    //    break;
-                    //    case "GetCamInfo":
-                    //        try
-                    //        {
-                    //            for (int i = 0; i < viewModels.Count; i++)
-                    //            {
-                    //                string openstatus = string.Empty;
-                    //                string storagestatus = string.Empty;
-                    //                if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                    //                else openstatus = "未打开";
-                    //                if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                    //                else storagestatus = "采集关闭";
-                    //                smc.SendMessage(string.Format("CamInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                    //            }
-                    //        }
-                    //        catch (Exception ex)
-                    //        {
-                    //            log.WriteLog(ex.Message);
-                    //        }
-                    //        break;
-                    //    //case "CheckNum":
-                    //    //    try
-                    //    //    {
-                    //    //        this.Dispatcher.Invoke((Action)delegate
-                    //    //        {
-                    //    //            CheckNum();
-                    //    //            for (int i = 0; i < viewModels.Count; i++)
-                    //    //            {
-                    //    //                smc.SendMessage(string.Format("CaptureNum,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, viewModels[i].ColorNum, viewModels[i].DepthNum));
-                    //    //            }
-                    //    //        });
-                    //    //    }
-                    //    //    catch (Exception ex)
-                    //    //    {
-                    //    //        log.WriteLog(ex.Message);
-                    //    //    }
-                    //    //    break;
-                    //    case "FinishProject":
-                    //        try
-                    //        {
+                           break;
+                       //case "GetPicNum":
+                       //    this.Dispatcher.Invoke((Action)delegate
+                       //    {
+                       //        CheckNum();
+                       //    });
+                       //    break;
+                       //case "Close":
+                       //    this.Dispatcher.Invoke((Action)delegate
+                       //    {
+                       //        try
+                       //        {
+                       //            Exit();
+                       //        }
+                       //        catch { }
+                       //    });
+                       //    break;
+                       case "GetCamInfo":
+                           try
+                           {
+                               for (int i = 0; i < viewModels.Count; i++)
+                               {
+                                   string openstatus = string.Empty;
+                                   string storagestatus = string.Empty;
+                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                   else openstatus = "未打开";
+                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                   else storagestatus = "采集关闭";
+                                   smc.SendMessage(string.Format("CamInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                               }
+                           }
+                           catch (Exception ex)
+                           {
+                               log.WriteLog(ex.Message);
+                           }
+                           break;
+                       //case "CheckNum":
+                       //    try
+                       //    {
+                       //        this.Dispatcher.Invoke((Action)delegate
+                       //        {
+                       //            CheckNum();
+                       //            for (int i = 0; i < viewModels.Count; i++)
+                       //            {
+                       //                smc.SendMessage(string.Format("CaptureNum,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, viewModels[i].ColorNum, viewModels[i].DepthNum));
+                       //            }
+                       //        });
+                       //    }
+                       //    catch (Exception ex)
+                       //    {
+                       //        log.WriteLog(ex.Message);
+                       //    }
+                       //    break;
+                       case "FinishProject":
+                           try
+                           {
 
-                    //                foreach (KinectViewModel model in viewModels)
-                    //                {
-                    //                    model.StopCamera();
-                    //                }
-                    //                for (int i = 0; i < viewModels.Count; i++)
-                    //                {
-                    //                    string openstatus = string.Empty;
-                    //                    string storagestatus = string.Empty;
-                    //                    if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                    //                    else openstatus = "未打开";
-                    //                    if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                    //                    else storagestatus = "采集关闭";
-                    //                    smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                    //                }
+                                   foreach (KinectViewModel model in viewModels)
+                                   {
+                                       model.StopCamera();
+                                   }
+                                   for (int i = 0; i < viewModels.Count; i++)
+                                   {
+                                       string openstatus = string.Empty;
+                                       string storagestatus = string.Empty;
+                                       if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                       else openstatus = "未打开";
+                                       if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                       else storagestatus = "采集关闭";
+                                       smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                                   }
 
-                    //        }
-                    //        catch (Exception ex)
-                    //        {
-                    //            log.WriteLog(ex.Message);
-                    //        }
-                    //        break;
-                    //    case "DelAllData":
-                    //        DeleteAll();
-                    //        smc.SendMessage(string.Format("DeleteAllComplete,{0}", Terminalname));
-                    //        break;
-                    //    case "TransAll":
+                           }
+                           catch (Exception ex)
+                           {
+                               log.WriteLog(ex.Message);
+                           }
+                           break;
+                       case "DelAllData":
+                           DeleteAll();
+                           smc.SendMessage(string.Format("DeleteAllComplete,{0}", Terminalname));
+                           break;
+                       case "TransAll":
 
-                    //            foreach (KinectViewModel model in viewModels)
-                    //            {
-                    //                Task.Run(() => { model.TransAllRGB(); });
-                    //                Task.Run(() => { model.TransAllDepth(); });
-                    //            }
+                               foreach (KinectViewModel model in viewModels)
+                               {
+                                   Task.Run(() => { model.TransAllRGB(); });
+                                   Task.Run(() => { model.TransAllDepth(); });
+                               }
 
-                    //        break;
-                    //    case "Heart":
-                    //        try
-                    //        {
-                    //            string leftdisk = GetDiskLeft().ToString();
-                    //            smcHeart.SendMessageThreading(string.Format("Heart,{0},{1},{2}", Terminalname, leftdisk, viewModels.Count));
-                    //        }
-                    //        catch { }
-                    //        break;
-                    //}
+                           break;
+                       case "Heart":
+                           try
+                           {
+                               string leftdisk = GetDiskLeft().ToString();
+                               smcHeart.SendMessageThreading(string.Format("Heart,{0},{1},{2}", Terminalname, leftdisk, viewModels.Count));
+                           }
+                           catch { }
+                           break;
+                    }
                 }
                 catch (Exception se)
                 {
+                    Console.WriteLine("ini");
+                    Console.WriteLine(se.ToString());
                     log.WriteLog(se.ToString());
                 }
             }
@@ -481,7 +489,7 @@ namespace KinectDataCapture
                 string basepath2 = GetINIString("BasePath", "BasePath2", inipath);
                 TransExtension = GetINIString("LocalInfo", "TransExtension", inipath);
                 issub = bool.Parse(GetINIString("LocalInfo", "isSub", inipath));
-                Terminalname = GetINIString("LocalInfo", "Terminalname", inipath);
+                Terminalname = GetINIString("LocalInfo", "TerminalName", inipath);
                 localport = int.Parse(GetINIString("LocalInfo", "TerminalPort", inipath));
                 Consoleip = GetINIString("LocalInfo", "Consoleip", inipath);
                 isMain = bool.Parse(GetINIString("isMain", "isMain", inipath));
@@ -512,7 +520,9 @@ namespace KinectDataCapture
                     {
                         basepath = captureinfo.BasePath2;
                     }
+                    Console.WriteLine("before device open ");
                     Device devce = Device.Open(i);
+                    Console.WriteLine("after device open ");
                     KinectViewModel model = new KinectViewModel(devce, basepath);
                     viewModels.Add(model);
                 }

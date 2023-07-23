@@ -18,7 +18,7 @@ namespace KinectDataCapture
         private UdpClient sendUdpClient;
         private UdpClient sendHeartClient;
         //private IPEndPoint clientIPEndPoint;
-        string Consoleip = "192.168.11.230";//服务器端IP
+        string Consoleip = "172.16.9.86";//服务器端IP
         int heartconsoleport = 9999;
         int consoleport = 9800;//服务器端端口
         string localip;//本地ip地址
