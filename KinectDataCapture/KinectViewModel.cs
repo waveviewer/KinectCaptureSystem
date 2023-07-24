@@ -63,9 +63,14 @@ namespace KinectDataCapture
         #region trans
         public void SaveRGB(string rawfile, string dstfile, int width, int height, bool isBGRA = true)
         {
+            Console.WriteLine("trans raw file " + rawfile + " to " + dstfile);
             byte[] srcdata = File.ReadAllBytes(rawfile);
+            Console.WriteLine("read data done");
             Mat image = new Mat(height, width, MatType.CV_8UC4, srcdata);
-            Cv2.ImWrite(dstfile, image);
+            Console.WriteLine("new Mat done " + height + " " + width);
+            bool flag = Cv2.ImWrite(dstfile, image);
+            Console.WriteLine("ImWrite done");
+            Console.WriteLine("flag " + flag);
             image.Dispose();
         }
 
@@ -324,6 +329,7 @@ namespace KinectDataCapture
                     WiredSyncMode = WiredSyncMode.Subordinate
                 };
 
+                Console.WriteLine("colorpath " + colorpath);
                 _device.StartCameras(configurationSub);
                 var calibration = _device.GetCalibration(configurationSub.DepthMode, configurationSub.ColorResolution);
                 _transformation = calibration.CreateTransformation();
@@ -659,6 +665,7 @@ namespace KinectDataCapture
 
         internal void TransAllRGB()
         {
+            Console.WriteLine("trasnfer rgb");
             string[] files = Directory.GetFiles(colorpath);
             foreach (string file in files)            
             {

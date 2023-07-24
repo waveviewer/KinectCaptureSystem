@@ -54,6 +54,36 @@ please allow the firewall on ubuntu to permit the message from master machine by
 ```
 sudo ufw allow from 172.16.9.86 (ip of master machine)
 ```
+
+## Error & Environment Config
+### libusb error
+Reference from `https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/485`.
+
+1. modify '/etc/default/grub'
+```
+# change GRUB_CMDLINE_LINUX_DEFAULT="quiet splash" 
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=512"
+```
+2. update linux grub
+
+```
+sudo update-grub
+```
+3. reboot machine
+
+### depth-engine error
+If you run this program on the machine itself with one connected monitor, this error would not appear. 
+But if you run it via SSH, you should first set the environment variable `DISPLAY=:1`.
+
+```
+export DISPLAY=:1
+./bin/x64/Debug/net7.0/KinectDataCapture
+```
+
+Reference from `https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/810`
+One reasonable explanation:
+Due to Ubuntu's graphic settings, SSH would not invoke display libraries like lib-opengl. However, the depth engine 'libdepthengine.so' relies on a usable OpenGL context.
+
 # Config.ini 
 
 TerminalPort: port of slave machine, is 10000+n，n denoted the n-th slave machine. Align with the definition of

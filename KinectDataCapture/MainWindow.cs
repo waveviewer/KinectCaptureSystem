@@ -332,6 +332,7 @@ namespace KinectDataCapture
                             break;
                         case "StartGrab":
                             {
+                                Console.WriteLine("StartGrab");
                                 foreach (KinectViewModel model in viewModels)
                                 {
                                     model.StartCapture();
@@ -484,7 +485,7 @@ namespace KinectDataCapture
         public void Main()
         {
             // main method start here
-            System.Console.WriteLine("Main Method, load config file from " + inipath);
+            System.Console.WriteLine("Main Method, load config file from " + System.IO.Path.GetFullPath(inipath));
             System.Console.WriteLine(File.Exists(inipath));
 
             // init with config.ini
@@ -702,7 +703,7 @@ namespace KinectDataCapture
                 /// hard code of double backslash, maybe change it by Path.DirectorySeparatorChar
                 // string rawfiledirname = rawfiledir.Substring(rawfiledir.LastIndexOf("\\") + 1);
                 string rawfiledirname = rawfiledir.Substring(rawfiledir.LastIndexOf(Path.DirectorySeparatorChar) + 1);
-                log.WriteLine("rawfiledirname is " + rawfiledirname);
+                log.WriteLog("rawfiledirname is " + rawfiledirname);
                 string dstdir = rawfiledir.Replace(rawfiledirname, "ColorPNG");
                 if (!Directory.Exists(dstdir)) Directory.CreateDirectory(dstdir);
                 string dstfile = System.IO.Path.Combine(dstdir, System.IO.Path.GetFileName(rawfile).Replace(System.IO.Path.GetExtension(rawfile), TransExtension));
