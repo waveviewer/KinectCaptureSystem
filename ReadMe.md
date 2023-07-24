@@ -48,6 +48,14 @@ Use crossplatform package `ini-parser-netstandard==2.5.2` and reimplement the fu
 ```
 dotnet add package ini-parser-netstandard --version 2.5.2
 ```
+## fire wall settings
 
-
+please allow the firewall on ubuntu to permit the message from master machine by setting:
+```
+sudo ufw allow from 172.16.9.86 (ip of master machine)
+```
 # Config.ini 
+
+TerminalPort: port of slave machine, is 10000+n，n denoted the n-th slave machine. Align with the definition of
+Consoleip: ip of master device, checked by ```ipconfig``` 172.16.9.86
+TerminalIP: ip of slave device, checked by ```ifconfig``` 172.16.9.85

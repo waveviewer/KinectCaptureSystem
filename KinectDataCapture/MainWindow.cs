@@ -310,160 +310,159 @@ namespace KinectDataCapture
 
                     switch (splitString[0])
                     {
-                       case "shutdown":
-                           System.Diagnostics.Process.Start("shutdown", "-s -t 0");
-                           break;
-                       case "NewTask":
-                           //this.Dispatcher.Invoke((Action)delegate {  });
-                           int colorflag = 0, depthflag = 0;
-                           try
-                           {
-                               colorflag = Convert.ToInt32(splitString[3]);
-                               depthflag = Convert.ToInt32(splitString[4]);
-                           }
-                           catch { }
-                           NewTask(splitString[1], splitString[2], colorflag, depthflag);
-                           break;
-                       case "StartGrab":
+                        case "shutdown":
+                            System.Diagnostics.Process.Start("shutdown", "-s -t 0");
+                            break;
+                        case "NewTask":
+                            //this.Dispatcher.Invoke((Action)delegate {  });
+                            int colorflag = 0, depthflag = 0;
+                            try
+                            {
+                                colorflag = Convert.ToInt32(splitString[3]);
+                                depthflag = Convert.ToInt32(splitString[4]);
+                            }
+                            catch { }
+                            NewTask(splitString[1], splitString[2], colorflag, depthflag);
+                            break;
+                        case "StartGrab":
+                            {
+                                foreach (KinectViewModel model in viewModels)
+                                {
+                                    model.StartCapture();
+                                }
+                                //buttonCapture.Content = "停止采集";
+                                isgrabing = true;
 
-                               foreach (KinectViewModel model in viewModels)
-                               {
-                                   model.StartCapture();
-                               }
-                               //buttonCapture.Content = "停止采集";
-                               isgrabing = true;
+                                for (int i = 0; i < viewModels.Count; i++)
+                                {
+                                    string openstatus = string.Empty;
+                                    string storagestatus = string.Empty;
+                                    if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                    else openstatus = "未打开";
+                                    if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                    else storagestatus = "采集关闭";
+                                    smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                                }
+                            };
+                            break;
+                        case "StopGrab":
+                            {
+                                foreach (KinectViewModel model in viewModels)
+                                {
+                                    model.StopCapture();
+                                }
+                                //buttonCapture.Content = "开始采集";
+                                isgrabing = false;
 
-                               for (int i = 0; i < viewModels.Count; i++)
-                               {
-                                   string openstatus = string.Empty;
-                                   string storagestatus = string.Empty;
-                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                                   else openstatus = "未打开";
-                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                                   else storagestatus = "采集关闭";
-                                   smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                               }
-
-                           break;
-                       case "StopGrab":
-
-                               foreach (KinectViewModel model in viewModels)
-                               {
-                                   model.StopCapture();
-                               }
-                               //buttonCapture.Content = "开始采集";
-                               isgrabing = false;
-
-                               for (int i = 0; i < viewModels.Count; i++)
-                               {
-                                   string openstatus = string.Empty;
-                                   string storagestatus = string.Empty;
-                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                                   else openstatus = "未打开";
-                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                                   else storagestatus = "采集关闭";
-                                   smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                               }
-
-                           break;
-                       //case "GetPicNum":
-                       //    this.Dispatcher.Invoke((Action)delegate
-                       //    {
-                       //        CheckNum();
-                       //    });
-                       //    break;
-                       //case "Close":
-                       //    this.Dispatcher.Invoke((Action)delegate
-                       //    {
-                       //        try
-                       //        {
-                       //            Exit();
-                       //        }
-                       //        catch { }
-                       //    });
-                       //    break;
-                       case "GetCamInfo":
-                           try
-                           {
-                               for (int i = 0; i < viewModels.Count; i++)
-                               {
-                                   string openstatus = string.Empty;
-                                   string storagestatus = string.Empty;
-                                   if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                                   else openstatus = "未打开";
-                                   if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                                   else storagestatus = "采集关闭";
-                                   smc.SendMessage(string.Format("CamInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                               }
-                           }
-                           catch (Exception ex)
-                           {
-                               log.WriteLog(ex.Message);
-                           }
-                           break;
-                       //case "CheckNum":
-                       //    try
-                       //    {
-                       //        this.Dispatcher.Invoke((Action)delegate
-                       //        {
-                       //            CheckNum();
-                       //            for (int i = 0; i < viewModels.Count; i++)
-                       //            {
-                       //                smc.SendMessage(string.Format("CaptureNum,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, viewModels[i].ColorNum, viewModels[i].DepthNum));
-                       //            }
-                       //        });
-                       //    }
-                       //    catch (Exception ex)
-                       //    {
-                       //        log.WriteLog(ex.Message);
-                       //    }
-                       //    break;
-                       case "FinishProject":
-                           try
-                           {
-
-                                   foreach (KinectViewModel model in viewModels)
-                                   {
-                                       model.StopCamera();
-                                   }
-                                   for (int i = 0; i < viewModels.Count; i++)
-                                   {
-                                       string openstatus = string.Empty;
-                                       string storagestatus = string.Empty;
-                                       if (viewModels[i].m_bIsOpen) openstatus = "已打开";
-                                       else openstatus = "未打开";
-                                       if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
-                                       else storagestatus = "采集关闭";
-                                       smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
-                                   }
-
-                           }
-                           catch (Exception ex)
-                           {
-                               log.WriteLog(ex.Message);
-                           }
-                           break;
-                       case "DelAllData":
-                           DeleteAll();
-                           smc.SendMessage(string.Format("DeleteAllComplete,{0}", Terminalname));
-                           break;
-                       case "TransAll":
-
-                               foreach (KinectViewModel model in viewModels)
-                               {
-                                   Task.Run(() => { model.TransAllRGB(); });
-                                   Task.Run(() => { model.TransAllDepth(); });
-                               }
-
-                           break;
-                       case "Heart":
-                           try
-                           {
-                               string leftdisk = GetDiskLeft().ToString();
-                               smcHeart.SendMessageThreading(string.Format("Heart,{0},{1},{2}", Terminalname, leftdisk, viewModels.Count));
-                           }
-                           catch { }
-                           break;
+                                for (int i = 0; i < viewModels.Count; i++)
+                                {
+                                    string openstatus = string.Empty;
+                                    string storagestatus = string.Empty;
+                                    if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                    else openstatus = "未打开";
+                                    if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                    else storagestatus = "采集关闭";
+                                    smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                                }
+                            };
+                            break;
+                        case "GetPicNum":
+                            {
+                                CheckNum();
+                            };
+                            break;
+                        case "Close":
+                            {
+                                try
+                                {                                   
+                                    Exit();
+                                }
+                                catch { }
+                            };
+                            break;
+                        case "GetCamInfo":
+                            try
+                            {
+                                for (int i = 0; i < viewModels.Count; i++)
+                                {
+                                    string openstatus = string.Empty;
+                                    string storagestatus = string.Empty;
+                                    if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                    else openstatus = "未打开";
+                                    if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                    else storagestatus = "采集关闭";
+                                    smc.SendMessage(string.Format("CamInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                log.WriteLog(ex.Message);
+                            }
+                            break;
+                        case "CheckNum":
+                            try
+                            {
+                                {
+                                    CheckNum();
+                                    for (int i = 0; i < viewModels.Count; i++)
+                                    {
+                                        smc.SendMessage(string.Format("CaptureNum,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, viewModels[i].ColorNum, viewModels[i].DepthNum));
+                                    }
+                                };
+                            }
+                            catch (Exception ex)
+                            {
+                                log.WriteLog(ex.Message);
+                            }
+                            break;
+                        case "FinishProject":
+                            try
+                            {
+                                
+                                {
+                                    foreach (KinectViewModel model in viewModels)
+                                    {
+                                        model.StopCamera();
+                                    }
+                                    for (int i = 0; i < viewModels.Count; i++)
+                                    {
+                                        string openstatus = string.Empty;
+                                        string storagestatus = string.Empty;
+                                        if (viewModels[i].m_bIsOpen) openstatus = "已打开";
+                                        else openstatus = "未打开";
+                                        if (viewModels[i].m_bGrabbing) storagestatus = "采集打开";
+                                        else storagestatus = "采集关闭";
+                                        smc.SendMessage(string.Format("CaptureInfo,{0},{1},{2},{3}", Terminalname, viewModels[i].SN, openstatus, storagestatus));
+                                    }
+                                };
+                            }
+                            catch (Exception ex)
+                            {
+                                log.WriteLog(ex.Message);
+                            }
+                            break;
+                        case "DelAllData":
+                            DeleteAll();
+                            smc.SendMessage(string.Format("DeleteAllComplete,{0}", Terminalname));
+                            break;
+                        case "TransAll":
+                            
+                            {
+                                foreach (KinectViewModel model in viewModels)
+                                {
+                                    Task.Run(() => { model.TransAllRGB(); });
+                                    Task.Run(() => { model.TransAllDepth(); });
+                                }
+                            };
+                            break;
+                        case "Heart":
+                            try
+                            {
+                                string leftdisk = GetDiskLeft().ToString();
+                                smcHeart.SendMessageThreading(string.Format("Heart,{0},{1},{2}", Terminalname, leftdisk, viewModels.Count));
+                            }
+                            catch { }
+                            break;
                     }
                 }
                 catch (Exception se)
@@ -472,6 +471,8 @@ namespace KinectDataCapture
                     Console.WriteLine(se.ToString());
                     log.WriteLog(se.ToString());
                 }
+
+                
             }
         }
 
