@@ -66,6 +66,7 @@ namespace KinectDataCapture
             Console.WriteLine("trans raw file " + rawfile + " to " + dstfile);
             byte[] srcdata = File.ReadAllBytes(rawfile);
             Console.WriteLine("read data done");
+            // todo: stuck here, cannot transfer raw to rgba
             Mat image = new Mat(height, width, MatType.CV_8UC4, srcdata);
             Console.WriteLine("new Mat done " + height + " " + width);
             bool flag = Cv2.ImWrite(dstfile, image);
@@ -77,6 +78,7 @@ namespace KinectDataCapture
         private void SaveDepthTiff(string rawfile, string dstfile, int width, int height, bool isDepth = true)
         {
             byte[] srcdata = File.ReadAllBytes(rawfile);
+            // todo: stuck here
             Mat image = new Mat(height, width, MatType.CV_16UC1, srcdata);
             Mat dstdata = new Mat(image.Rows, image.Cols, MatType.CV_16UC3);
             for (int i = 0; i < image.Rows; i++)
