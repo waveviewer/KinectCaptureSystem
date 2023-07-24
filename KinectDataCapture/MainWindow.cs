@@ -158,18 +158,23 @@ namespace KinectDataCapture
         }
         private void NewTask(string projectname, string datestring, int colorflag, int depthflag)
         {
-            captureinfo.ProjectPath1 = captureinfo.BasePath1 + "\\" + datestring + "\\" + projectname;
-            captureinfo.ProjectPath2 = captureinfo.BasePath2 + "\\" + datestring + "\\" + projectname;
+            // captureinfo.ProjectPath1 = captureinfo.BasePath1 + "\\" + datestring + "\\" + projectname;
+            captureinfo.ProjectPath1 = System.IO.Path.Combine(captureinfo.BasePath1, datestring, projectname);
+            
+            // captureinfo.ProjectPath2 = captureinfo.BasePath2 + "\\" + datestring + "\\" + projectname;
+            captureinfo.ProjectPath2 = System.IO.Path.Combine(captureinfo.BasePath2,datestring,projectname);
             captureinfo.ProjectName = projectname;
             for (int i = 0; i < viewModels.Count; i++)
             {
                 if (i < viewModels.Count / 2)
                 {
-                    viewModels[i].CaptureDir = captureinfo.ProjectPath1 + "\\" + viewModels[i].SN;
+                    // viewModels[i].CaptureDir = captureinfo.ProjectPath1 + "\\" + viewModels[i].SN;
+                    viewModels[i].CaptureDir = System.IO.Path.Combine(captureinfo.ProjectPath1, viewModels[i].SN);
                 }
                 else
                 {
-                    viewModels[i].CaptureDir = captureinfo.ProjectPath2 + "\\" + viewModels[i].SN;
+                    // viewModels[i].CaptureDir = captureinfo.ProjectPath2 + "\\" + viewModels[i].SN;
+                    viewModels[i].CaptureDir = System.IO.Path.Combine(captureinfo.ProjectPath2, viewModels[i].SN);
                 }
                 if (!Directory.Exists(viewModels[i].CaptureDir)) Directory.CreateDirectory(viewModels[i].CaptureDir);
                 switch (colorflag)
@@ -689,7 +694,10 @@ namespace KinectDataCapture
             {
                 string rawfile = transfiles.Dequeue();
                 string rawfiledir = System.IO.Path.GetDirectoryName(rawfile);
-                string rawfiledirname = rawfiledir.Substring(rawfiledir.LastIndexOf("\\") + 1);
+                /// hard code of double backslash, maybe change it by Path.DirectorySeparatorChar
+                // string rawfiledirname = rawfiledir.Substring(rawfiledir.LastIndexOf("\\") + 1);
+                string rawfiledirname = rawfiledir.Substring(rawfiledir.LastIndexOf(Path.DirectorySeparatorChar) + 1);
+                log.WriteLine("rawfiledirname is " + rawfiledirname);
                 string dstdir = rawfiledir.Replace(rawfiledirname, "ColorPNG");
                 if (!Directory.Exists(dstdir)) Directory.CreateDirectory(dstdir);
                 string dstfile = System.IO.Path.Combine(dstdir, System.IO.Path.GetFileName(rawfile).Replace(System.IO.Path.GetExtension(rawfile), TransExtension));

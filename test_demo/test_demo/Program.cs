@@ -31,9 +31,17 @@ namespace ConsoleApp3
                     return temp;
                 }
             }
-            string inipath = "/home/wave/Desktop/KinectCaptureSystem/test_demo/config.ini";
+            string inipath = "/home/user/Desktop/KinectCaptureSystem/test_demo/config.ini";
             string localip = iniparser("LocalInfo", "TerminalIP", inipath);
             Console.WriteLine(localip);
+
+            string path = System.IO.Path.Combine("a","b","c");
+            Console.WriteLine(path);
+            path = string.Format("{0}{1}{2}{3}","a",System.IO.Path.DirectorySeparatorChar,"b","d");
+            Console.WriteLine(path);
+
+            path = "123" + System.IO.Path.DirectorySeparatorChar + "5.png";
+            Console.WriteLine(path);
         }
     }
 }

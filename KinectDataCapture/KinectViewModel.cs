@@ -306,9 +306,11 @@ namespace KinectDataCapture
             //}
 
             //_device = Device.Open();
-            colorpath = captruredir + "\\Color";
+            // colorpath = captruredir + "\\Color";
+            colorpath = System.IO.Path.Combine(captruredir, "Color");
             if (!Directory.Exists(colorpath)) Directory.CreateDirectory(colorpath);
-            depthpath = captruredir + "\\Depth";
+            // depthpath = captruredir + "\\Depth";
+            depthpath = System.IO.Path.Combine(captruredir + "Depth");
             if (!Directory.Exists(depthpath)) Directory.CreateDirectory(depthpath);
             if (isSub)
             {
@@ -482,7 +484,8 @@ namespace KinectDataCapture
                //string colorpath = basepath + "\\" + SN + "\\Color";
                //if (!Directory.Exists(colorpath)) Directory.CreateDirectory(colorpath);
                //string filepath = colorpath + "\\" + index.ToString("D5") + ".raw";
-               string filepath = string.Format("{0}\\Colour_{1}_{2}.raw", colorpath, SN, colorindex.ToString("D5"));
+            //    string filepath = string.Format("{0}\\Colour_{1}_{2}.raw", colorpath, SN, colorindex.ToString("D5"));
+               string filepath = string.Format("{0}{1}Colour_{2}_{3}.raw", colorpath, System.IO.Path.DirectorySeparatorChar,SN, colorindex.ToString("D5"));
                Memory<byte> memory = color.Memory;
                IntPtr ptr = (IntPtr)memory.Pin().Pointer;
                int writton;
@@ -511,10 +514,12 @@ namespace KinectDataCapture
                //_bitmap = ir.CreateBitmapSource();
                //var encoder = new PngBitmapEncoder();
                //encoder.Frames.Add(BitmapFrame.Create((BitmapSource)_bitmap));
-               string irpath = basepath + "\\" + SN + "\\IR";
+            //    string irpath = basepath + "\\" + SN + "\\IR";
+               string irpath = System.IO.Path.Combine(basepath, SN, "IR");
                if (!Directory.Exists(irpath)) Directory.CreateDirectory(irpath);
                //string filepath = irpath + "\\" + index.ToString("D5") + ".raw";
-               string filepath = string.Format("{0}\\IR_{1}_{2}.raw", irpath, SN, irindex.ToString("D5"));
+            //    string filepath = string.Format("{0}\\IR_{1}_{2}.raw", irpath, SN, irindex.ToString("D5"));
+               string filepath = string.Format("{0}{1}IR_{2}_{3}.raw", irpath, System.IO.Path.DirectorySeparatorChar,SN, irindex.ToString("D5"));
                Memory<byte> memory = ir.Memory;
                IntPtr ptr = (IntPtr)memory.Pin().Pointer;
                int writton;
@@ -612,7 +617,8 @@ namespace KinectDataCapture
                //string depthpath = basepath + "\\" + SN + "\\Depth";
                //if (!Directory.Exists(depthpath)) Directory.CreateDirectory(depthpath);
                //string filepath = irpath + "\\" + index.ToString("D5") + ".raw";
-               string filepath = string.Format("{0}\\Depth_{1}_{2}_{3}x{4}.raw", depthpath, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
+            //    string filepath = string.Format("{0}\\Depth_{1}_{2}_{3}x{4}.raw", depthpath, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
+               string filepath = string.Format("{0}{1}Depth_{2}_{3}_{4}x{5}.raw", depthpath, System.IO.Path.DirectorySeparatorChar, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
                Memory<byte> memory = depth.Memory;
                IntPtr ptr = (IntPtr)memory.Pin().Pointer;
                int writton;
@@ -658,9 +664,11 @@ namespace KinectDataCapture
             {
                 if (System.IO.Path.GetExtension(file).ToLower().Equals(".raw"))
                 {
-                    string dstdir = captruredir + "\\ColorPNG";
+                    // string dstdir = captruredir + "\\ColorPNG";
+                    string dstdir = System.IO.Path.Combine(captruredir, "ColorPNG");
                     if (!Directory.Exists(dstdir)) Directory.CreateDirectory(dstdir);
-                    string dstfile = dstdir + "\\" + Path.GetFileNameWithoutExtension(file) + ".png";
+                    // string dstfile = dstdir + "\\" + Path.GetFileNameWithoutExtension(file) + ".png";
+                    string dstfile = dstdir + System.IO.Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(file) + ".png";
                     SaveRGB(file, dstfile, _colourWidth, _colourHeight);
                 }
             }
@@ -673,9 +681,11 @@ namespace KinectDataCapture
             {
                 if (System.IO.Path.GetExtension(file).ToLower().Equals(".raw"))
                 {
-                    string dstdir = captruredir + "\\DepthPNG";
+                    // string dstdir = captruredir + "\\DepthPNG";
+                    string dstdir = System.IO.Path.Combine(captruredir, "DepthPNG");
                     if (!Directory.Exists(dstdir)) Directory.CreateDirectory(dstdir);
-                    string dstfile = dstdir + "\\" + Path.GetFileNameWithoutExtension(file) + ".png";
+                    // string dstfile = dstdir + "\\" + Path.GetFileNameWithoutExtension(file) + ".png";
+                    string dstfile = dstdir + System.IO.Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(file) + ".png";
                     SaveDepthTiff(file, dstfile, _depthWidth, _depthHeight);
                 }
             }
