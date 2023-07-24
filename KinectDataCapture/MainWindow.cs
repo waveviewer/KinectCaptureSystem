@@ -298,9 +298,10 @@ namespace KinectDataCapture
             IPEndPoint remoteIPEndPoint = new IPEndPoint(IPAddress.Parse(Consoleip), localport);
             Console.WriteLine("sssss");
 
+            // TODO: The 'receive' value will not change in this loop.
+            // Consider either modifying it in the 'Close' case or re-implementing the Exit() function.
             while (receive)
             {   
-                
                 try
                 {
                     byte[] receiveBytes = receiveUdpClient.Receive(ref remoteIPEndPoint);
@@ -475,9 +476,7 @@ namespace KinectDataCapture
                     Console.WriteLine("ini");
                     Console.WriteLine(se.ToString());
                     log.WriteLog(se.ToString());
-                }
-
-                
+                } 
             }
         }
 
@@ -642,6 +641,12 @@ namespace KinectDataCapture
 
         }
 
+        
+        // TODO: Safely exit.
+        // The original Windows program exits WPF by using Application.Current.Shutdown() and MainWindow.Close().
+        // On Linux, we need to close all cameras, free resources, and exit two threads without WPF.
+        // Consider using Environment.Exit(exitCode); in the Exit() function.
+        // Also, check the termination flag 'receive' in the listening thread.
         private void Exit()
         {
             foreach (KinectViewModel model in viewModels)
