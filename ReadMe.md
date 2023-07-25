@@ -84,6 +84,23 @@ Reference from `https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/810`
 One reasonable explanation:
 Due to Ubuntu's graphic settings, SSH would not invoke display libraries like lib-opengl. However, the depth engine 'libdepthengine.so' relies on a usable OpenGL context.
 
+### opencv-sharp4 env config
+On ubuntu 18.04, the latest verison of OpenCV-Sharp is 4.6.0, install nuget package `OpenCvSharp4` and `OpenCvSharp4.runtime.ubuntu.18.04-x64`
+```
+dotnet add package OpenCvSharp4.runtime.ubuntu.18.04-x64 --version 4.6.0.20220608
+dotnet add package OpenCvSharp4 --version 4.6.0.20220608
+```
+Check the dependency of OpencvSharp via 
+```
+ldd libOpenCvSharpExtern.so | grep not
+```
+
+The installed `libOpenCvSharpExtern.so` may be lack of dependency `libtesseract.so.4`. You need to install it manually.
+```
+sudo apt install tesseract-ocr
+sudo apt install libtesseract-dev
+```
+
 # Config.ini 
 
 TerminalPort: port of slave machine, is 10000+n，n denoted the n-th slave machine. Align with the definition of
