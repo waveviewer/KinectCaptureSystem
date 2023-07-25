@@ -457,8 +457,10 @@ namespace KinectDataCapture
                             {
                                 foreach (KinectViewModel model in viewModels)
                                 {
-                                    Task.Run(() => { model.TransAllRGB(); });
-                                    Task.Run(() => { model.TransAllDepth(); });
+                                    model.TransAllRGB();
+                                    model.TransAllDepth();
+                                    // Task.Run(() => { model.TransAllRGB(); });
+                                    // Task.Run(() => { model.TransAllDepth(); });
                                 }
                             };
                             break;
