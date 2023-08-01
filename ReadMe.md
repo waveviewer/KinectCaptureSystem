@@ -1,5 +1,5 @@
 # Preliminary
-## Install .NET SDK on Ubuntu 20.04
+## Install on Ubuntu 20.04
 
 Copied from https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-2004 
 
@@ -24,6 +24,19 @@ The project already includes an installation script `install_azure.sh`, which is
 ``` bash
 ./install_azure.sh
 ```
+
+## Install on Ubuntu 22.04
+### Install DotNet 7.0
+``` bash
+sudo apt-get update
+sudo apt-get install -y dotnet-sdk-7.0
+sudo apt-get install -y aspnetcore-runtime-7.0
+```
+### Install Kinect Azure SDK
+Use script from https://github.com/juancarlosmiranda/azure_kinect_notes 
+Reboot the machine after installation.
+
+If success, remove 18.04 and 20.04 PPA from sourcs.list.
 
 
 # Build & Run
