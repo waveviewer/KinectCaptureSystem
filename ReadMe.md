@@ -75,7 +75,7 @@ Reference from `https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/485`
 1. modify '/etc/default/grub'
 ```
 # change GRUB_CMDLINE_LINUX_DEFAULT="quiet splash" 
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=512"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=1000"
 ```
 2. update linux grub
 
