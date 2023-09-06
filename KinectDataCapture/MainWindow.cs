@@ -359,6 +359,7 @@ namespace KinectDataCapture
                                     model.StopCapture();
                                 }
                                 //buttonCapture.Content = "开始采集";
+                                log.WriteLog("StopGrab after model StopCapture");
                                 isgrabing = false;
 
                                 for (int i = 0; i < viewModels.Count; i++)
@@ -407,6 +408,7 @@ namespace KinectDataCapture
                             }
                             break;
                         case "CheckNum":
+                            log.WriteLog("CheckNum ");
                             try
                             {
                                 {
