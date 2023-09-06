@@ -408,6 +408,7 @@ namespace KinectDataCapture
                             }
                             break;
                         case "CheckNum":
+                            log.WriteLog("CheckNum ");
                             try
                             {
                                 {

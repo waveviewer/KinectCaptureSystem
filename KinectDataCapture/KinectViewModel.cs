@@ -330,6 +330,9 @@ namespace KinectDataCapture
                     CameraFPS = FPS.FPS30,
                     WiredSyncMode = WiredSyncMode.Subordinate
                 };
+                if(colorResolution == ColorResolution.R3072p){
+                    configurationSub.CameraFPS = FPS.FPS15;
+                }
 
                 Console.WriteLine("colorpath " + colorpath);
                 _device.StartCameras(configurationSub);
@@ -352,6 +355,9 @@ namespace KinectDataCapture
                     //,
                     //WiredSyncMode = WiredSyncMode.Subordinate
                 };
+                if(colorResolution == ColorResolution.R3072p){
+                    configuration.CameraFPS = FPS.FPS15;
+                }
 
                 _device.StartCameras(configuration);
                 var calibration = _device.GetCalibration(configuration.DepthMode, configuration.ColorResolution);
