@@ -40,6 +40,7 @@ cd KinectCaptureSystem/KinectDataCapture
 
 # check build info
 dotnet build  
+dotnet build --configuration Release
 
 # run
 ./bin/x64/Debug/net7.0/KinectDataCapture

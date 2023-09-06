@@ -97,6 +97,23 @@ Reference from `https://github.com/microsoft/Azure-Kinect-Sensor-SDK/issues/810`
 One reasonable explanation:
 Due to Ubuntu's graphic settings, SSH would not invoke display libraries like lib-opengl. However, the depth engine 'libdepthengine.so' relies on a usable OpenGL context.
 
+Solution in https://learn.microsoft.com/en-us/azure/Kinect-dk/troubleshooting#using-azure-kinect-on-headless-linux-system
+
+1. Enable autologin
+```
+sudo vi /etc/gdm3/custom.conf
+# uncomment 
+AutomaticLoginEnable = true
+AutomaticLogin = kinect03
+```
+
+2. reboot the machine without any connected monitors
+
+3. set DISPLAY env variable
+```
+export DISPLAY:=0
+```
+
 ### opencv-sharp4 env config
 On ubuntu 18.04, the latest verison of OpenCV-Sharp is 4.6.0, install nuget package `OpenCvSharp4` and `OpenCvSharp4.runtime.ubuntu.18.04-x64`
 ```
