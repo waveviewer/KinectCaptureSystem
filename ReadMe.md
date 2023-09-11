@@ -136,3 +136,26 @@ sudo apt install libtesseract-dev
 TerminalPort: port of slave machine, is 10000+n，n denoted the n-th slave machine. Align with the definition of
 Consoleip: ip of master device, checked by ```ipconfig``` 172.16.9.86
 TerminalIP: ip of slave device, checked by ```ifconfig``` 172.16.9.85
+
+
+DepthMode
+Hardware Settings https://learn.microsoft.com/zh-cn/azure/kinect-dk/hardware-specification 
+
+
+ **模式**             | **分辨率**  | **FoI**   | **FPS**   | **工作范围**       | **曝光时间** 
+--------------------|-----------|-----------|-----------|------------------|-----------
+ NFOV 非装箱           | 640x576   | 75°x65°   | 0、5、15、30 | 0\.5 \- 3\.86 米  | 12\.8 毫秒  
+ NFOV 2x2 装箱 \(SW\) | 320x288   | 75°x65°   | 0、5、15、30 | 0\.5 \- 5\.46 米  | 12\.8 毫秒  
+ WFOV 2x2 装箱        | 512x512   | 120°x120° | 0、5、15、30 | 0\.25 \- 2\.88 米 | 12\.8 毫秒  
+ WFOV 非装箱           | 1024x1024 | 120°x120° | 0、5、15    | 0\.25 \- 2\.21 米 | 20\.3 毫秒  
+ 被动 IR              | 1024x1024 | 空值        | 0、5、15、30 | 空值               | 1\.6 毫秒   
+
+
+ **RGB 相机分辨率 \(HxV\)** | **纵横比** | **格式选项**        | **帧速率 \(FPS\)** | **额定 FOV \(HxV\)（处理后）** 
+-----------------------|---------|-----------------|-----------------|--------------------------
+ 3840x2160             | 16:09   | MJPEG           | 0、5、15、30       | 90°x59°                  
+ 2560x1440             | 16:09   | MJPEG           | 0、5、15、30       | 90°x59°                  
+ 1920x1080             | 16:09   | MJPEG           | 0、5、15、30       | 90°x59°                  
+ 1280x720              | 16:09   | MJPEG/YUY2/NV12 | 0、5、15、30       | 90°x59°                  
+ 4096x3072             | 4:03    | MJPEG           | 0、5、15          | 90°x74\.3°               
+

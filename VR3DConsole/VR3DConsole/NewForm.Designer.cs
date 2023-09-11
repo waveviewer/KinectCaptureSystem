@@ -169,7 +169,10 @@
             this.comboBoxDepth.FormattingEnabled = true;
             this.comboBoxDepth.Items.AddRange(new object[] {
             "WFOV 2x2 装箱",
-            "NFOV_2x2 装箱"});
+            "NFOV_2x2 装箱",
+            "WFOV 非装箱",
+            "NFOV 非装箱"
+            });
             this.comboBoxDepth.Location = new System.Drawing.Point(162, 195);
             this.comboBoxDepth.Name = "comboBoxDepth";
             this.comboBoxDepth.Size = new System.Drawing.Size(310, 20);
