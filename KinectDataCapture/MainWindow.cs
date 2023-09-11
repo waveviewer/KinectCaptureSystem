@@ -206,6 +206,12 @@ namespace KinectDataCapture
                     case 1:
                         viewModels[i].depthMode = DepthMode.NFOV_2x2Binned;
                         break;
+                    case 2:
+                        viewModels[i].depthMode = DepthMode.WFOV_Unbinned;
+                        break;
+                    case 3:
+                        viewModels[i].depthMode = DepthMode.NFOV_Unbinned;
+                        break;
                 }
                 viewModels[i].StartCamera(issub);
 
@@ -460,7 +466,7 @@ namespace KinectDataCapture
                                 foreach (KinectViewModel model in viewModels)
                                 {
                                     model.TransAllRGB();
-                                    model.TransAllDepth();
+                                    // model.TransAllDepth();
                                     // Task.Run(() => { model.TransAllRGB(); });
                                     // Task.Run(() => { model.TransAllDepth(); });
                                 }
