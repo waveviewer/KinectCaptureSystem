@@ -319,6 +319,8 @@ namespace KinectDataCapture
             // depthpath = captruredir + "\\Depth";
             depthpath = System.IO.Path.Combine(captruredir + "Depth");
             if (!Directory.Exists(depthpath)) Directory.CreateDirectory(depthpath);
+            
+            try{
             if (isSub)
             {
                 var configurationSub = new DeviceConfiguration
@@ -330,11 +332,9 @@ namespace KinectDataCapture
                     CameraFPS = FPS.FPS30,
                     WiredSyncMode = WiredSyncMode.Subordinate
                 };
-                if(colorResolution == ColorResolution.R3072p){
+                if(colorResolution == ColorResolution.R3072p || depthMode == DepthMode.WFOV_Unbinned){
                     configurationSub.CameraFPS = FPS.FPS15;
                 }
-
-                Console.WriteLine("colorpath " + colorpath);
                 _device.StartCameras(configurationSub);
                 var calibration = _device.GetCalibration(configurationSub.DepthMode, configurationSub.ColorResolution);
                 _transformation = calibration.CreateTransformation();
@@ -355,7 +355,7 @@ namespace KinectDataCapture
                     //,
                     //WiredSyncMode = WiredSyncMode.Subordinate
                 };
-                if(colorResolution == ColorResolution.R3072p){
+                if(colorResolution == ColorResolution.R3072p || depthMode == DepthMode.WFOV_Unbinned){
                     configuration.CameraFPS = FPS.FPS15;
                 }
 
@@ -371,8 +371,6 @@ namespace KinectDataCapture
             isopen = true;
             //_device.StartImu();
 
-            
-
             _uiContext = SynchronizationContext.Current;
             colorindex = 0;
             irindex = 0;
@@ -385,6 +383,15 @@ namespace KinectDataCapture
             //thread_capture.IsBackground = true;
             //thread_capture.Start();
             isgrabing = true;
+            Console.WriteLine("colorpath " + colorpath + " isgrabing");
+            }
+            catch (Exception ex)
+            {
+                _applicationIsRunning = false;
+                isgrabing = false;
+                Console.WriteLine("colorpath " + colorpath + " wrong");
+            }
+            
         }
 
         internal void StartCapture()
@@ -437,8 +444,9 @@ namespace KinectDataCapture
             {
                 try
                 {
-
+                    Console.WriteLine("_device.GetCapture() before capture");
                     Capture capture = _device.GetCapture();
+                    Console.WriteLine("_device.GetCapture() after capture");
                     //switch (SelectedOutput.OutputType)
                     //{
                     //	case OutputType.Depth:
@@ -462,6 +470,7 @@ namespace KinectDataCapture
                 catch (Exception ex)
                 {
                     _applicationIsRunning = false;
+                    Console.WriteLine("EX IN _device.GetCapture() ");
                 }
             }
 
@@ -623,8 +632,10 @@ namespace KinectDataCapture
            unsafe
            {
                Image depth = capture.Depth;
-               //Image depth = new Image(ImageFormat.Depth16, _colourWidth, _colourHeight, _colourWidth * sizeof(UInt16));
-               //_transformation.DepthImageToColorCamera(capture, depth);
+            //    Image transformedDepth = new Image(ImageFormat.Depth16, _colourWidth, _colourHeight, _colourWidth * sizeof(UInt16));
+            //    Console.WriteLine("In PresentDepth , before _transformation.DepthImageToColorCamera");
+            //    _transformation.DepthImageToColorCamera(capture, transformedDepth);
+            //    Console.WriteLine("In PresentDepth , after _transformation.DepthImageToColorCamera");
                //_bitmap = depth.CreateBitmapSource();
                //var encoder = new PngBitmapEncoder();
                //encoder.Frames.Add(BitmapFrame.Create((BitmapSource)_bitmap));
@@ -632,7 +643,8 @@ namespace KinectDataCapture
                //if (!Directory.Exists(depthpath)) Directory.CreateDirectory(depthpath);
                //string filepath = irpath + "\\" + index.ToString("D5") + ".raw";
             //    string filepath = string.Format("{0}\\Depth_{1}_{2}_{3}x{4}.raw", depthpath, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
-               string filepath = string.Format("{0}{1}Depth_{2}_{3}_{4}x{5}.raw", depthpath, System.IO.Path.DirectorySeparatorChar, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
+               string filepath = string.Format("{0}{1}Depth_{2}_{3}_{4}x{5}.raw", depthpath, System.IO.Path.DirectorySeparatorChar, SN, depthindex.ToString("D5"), _colourWidth, _colourHeight);
+            //    Memory<byte> memory = transformedDepth.Memory;
                Memory<byte> memory = depth.Memory;
                IntPtr ptr = (IntPtr)memory.Pin().Pointer;
                int writton;
@@ -643,6 +655,7 @@ namespace KinectDataCapture
                //Marshal.FreeHGlobal(ptr);
                depthindex++;
                depth.Dispose();
+            //    transformedDepth.Dispose();
            }
         }
 
@@ -701,6 +714,7 @@ namespace KinectDataCapture
                     if (!Directory.Exists(dstdir)) Directory.CreateDirectory(dstdir);
                     // string dstfile = dstdir + "\\" + Path.GetFileNameWithoutExtension(file) + ".png";
                     string dstfile = dstdir + System.IO.Path.DirectorySeparatorChar + Path.GetFileNameWithoutExtension(file) + ".png";
+                    // SaveDepthTransformed(file, dstfile, _depthWidth, _depthHeight);
                     SaveDepthTiff(file, dstfile, _depthWidth, _depthHeight);
                 }
             }
