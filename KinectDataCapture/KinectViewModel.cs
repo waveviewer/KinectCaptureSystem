@@ -632,9 +632,9 @@ namespace KinectDataCapture
            unsafe
            {
                Image depth = capture.Depth;
-            //    Image transformedDepth = new Image(ImageFormat.Depth16, _colourWidth, _colourHeight, _colourWidth * sizeof(UInt16));
+               Image transformedDepth = new Image(ImageFormat.Depth16, _colourWidth, _colourHeight, _colourWidth * sizeof(UInt16));
             //    Console.WriteLine("In PresentDepth , before _transformation.DepthImageToColorCamera");
-            //    _transformation.DepthImageToColorCamera(capture, transformedDepth);
+               _transformation.DepthImageToColorCamera(capture, transformedDepth);
             //    Console.WriteLine("In PresentDepth , after _transformation.DepthImageToColorCamera");
                //_bitmap = depth.CreateBitmapSource();
                //var encoder = new PngBitmapEncoder();
@@ -644,8 +644,8 @@ namespace KinectDataCapture
                //string filepath = irpath + "\\" + index.ToString("D5") + ".raw";
             //    string filepath = string.Format("{0}\\Depth_{1}_{2}_{3}x{4}.raw", depthpath, SN, depthindex.ToString("D5"), _depthWidth, _depthHeight);
                string filepath = string.Format("{0}{1}Depth_{2}_{3}_{4}x{5}.raw", depthpath, System.IO.Path.DirectorySeparatorChar, SN, depthindex.ToString("D5"), _colourWidth, _colourHeight);
-            //    Memory<byte> memory = transformedDepth.Memory;
-               Memory<byte> memory = depth.Memory;
+               Memory<byte> memory = transformedDepth.Memory;
+            //    Memory<byte> memory = depth.Memory;
                IntPtr ptr = (IntPtr)memory.Pin().Pointer;
                int writton;
                FileStream file = new FileStream(filepath, FileMode.Create);
