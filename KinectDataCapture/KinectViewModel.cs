@@ -444,9 +444,9 @@ namespace KinectDataCapture
             {
                 try
                 {
-                    Console.WriteLine("_device.GetCapture() before capture");
+                    // Console.WriteLine("_device.GetCapture() before capture");
                     Capture capture = _device.GetCapture();
-                    Console.WriteLine("_device.GetCapture() after capture");
+                    // Console.WriteLine("_device.GetCapture() after capture");
                     //switch (SelectedOutput.OutputType)
                     //{
                     //	case OutputType.Depth:
