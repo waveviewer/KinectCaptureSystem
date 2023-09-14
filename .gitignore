@@ -2,3 +2,4 @@ bin
 obj
 *.err
 build
+KinectDataCapture/config.ini
