@@ -1,0 +1,121 @@
+Found 6 connected devices:
+
+===== Device 0: 000117924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1922.739624
+principal point y: 1091.320312
+focal length x: 1820.358032
+focal length y: 1820.472656
+radial distortion coefficients:
+k1: 0.445978
+k2: -2.854487
+k3: 1.727083
+k4: 0.319042
+k5: -2.652320
+k6: 1.636971
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: -0.000569
+tangential distortion coefficient y: -0.000180
+metric radius: 0.000000
+
+===== Device 1: 000202924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1921.450317
+principal point y: 1094.939575
+focal length x: 1819.835205
+focal length y: 1820.260620
+radial distortion coefficients:
+k1: 0.355699
+k2: -2.432041
+k3: 1.381338
+k4: 0.231083
+k5: -2.245073
+k6: 1.304654
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: 0.000310
+tangential distortion coefficient y: 0.000095
+metric radius: 0.000000
+
+===== Device 2: 000086924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1916.885376
+principal point y: 1098.022095
+focal length x: 1814.416626
+focal length y: 1813.931641
+radial distortion coefficients:
+k1: 0.323378
+k2: -2.692096
+k3: 1.646739
+k4: 0.197577
+k5: -2.487706
+k6: 1.555103
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: 0.000298
+tangential distortion coefficient y: -0.000174
+metric radius: 0.000000
+
+===== Device 3: 000244924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1908.622437
+principal point y: 1104.451538
+focal length x: 1824.155273
+focal length y: 1824.668457
+radial distortion coefficients:
+k1: 0.760723
+k2: -3.134570
+k3: 1.749936
+k4: 0.626112
+k5: -2.933079
+k6: 1.665703
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: 0.000139
+tangential distortion coefficient y: 0.000190
+metric radius: 0.000000
+
+===== Device 4: 000218924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1910.924316
+principal point y: 1099.983032
+focal length x: 1826.421997
+focal length y: 1825.819214
+radial distortion coefficients:
+k1: 0.646511
+k2: -3.028997
+k3: 1.701178
+k4: 0.512425
+k5: -2.822588
+k6: 1.614210
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: 0.000411
+tangential distortion coefficient y: -0.000406
+metric radius: 0.000000
+
+===== Device 5: 000196924212 =====
+resolution width: 3840
+resolution height: 2160
+principal point x: 1916.046021
+principal point y: 1100.230347
+focal length x: 1808.090576
+focal length y: 1807.019287
+radial distortion coefficients:
+k1: 0.256687
+k2: -2.504970
+k3: 1.539168
+k4: 0.133721
+k5: -2.309050
+k6: 1.452249
+center of distortion in Z=1 plane, x: 0.000000
+center of distortion in Z=1 plane, y: 0.000000
+tangential distortion coefficient x: 0.000585
+tangential distortion coefficient y: -0.000126
+metric radius: 0.000000
