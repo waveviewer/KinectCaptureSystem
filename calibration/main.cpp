@@ -58,11 +58,11 @@ static void print_calibration()
         k4a_calibration_t calibration;
 
         k4a_device_configuration_t deviceConfig = K4A_DEVICE_CONFIG_INIT_DISABLE_ALL;
-        deviceConfig.color_format = K4A_IMAGE_FORMAT_COLOR_MJPG;
-        deviceConfig.color_resolution = K4A_COLOR_RESOLUTION_720P;
-        deviceConfig.depth_mode = K4A_DEPTH_MODE_NFOV_UNBINNED;
+        deviceConfig.color_format = K4A_IMAGE_FORMAT_COLOR_BGRA32;
+        deviceConfig.color_resolution = K4A_COLOR_RESOLUTION_2160P;
+        deviceConfig.depth_mode = K4A_DEPTH_MODE_WFOV_2X2BINNED;
         deviceConfig.camera_fps = K4A_FRAMES_PER_SECOND_30;
-        deviceConfig.wired_sync_mode = K4A_WIRED_SYNC_MODE_STANDALONE;
+        deviceConfig.wired_sync_mode = K4A_WIRED_SYNC_MODE_SUBORDINATE;
         deviceConfig.synchronized_images_only = true;
 
         // get calibration
@@ -73,7 +73,8 @@ static void print_calibration()
             exit(-1);
         }
 
-        auto calib = calibration.depth_camera_calibration;
+        // auto calib = calibration.depth_camera_calibration;
+        auto calib = calibration.color_camera_calibration;
 
         cout << "\n===== Device " << (int)deviceIndex << ": " << get_serial(device) << " =====\n";
         cout << "resolution width: " << calib.resolution_width << endl;

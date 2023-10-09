@@ -10,17 +10,19 @@
     },
     "Lower": {
         "Kinect01": {
-            "IP": "172.16.9.89",
-            "OS": "Win11",
-            "Todesk-id": "276390950",
-            "Todesk-pass": "s3v56148",
-            "Mac": "74-56-3C-66-96-E3",
-            "SunLogin-id": "889044285",
-            "SunLogin-pass": "027pv1"
+            "IP": "172.16.9.114",
+            "OS": "Ubuntu22.04",
+            "user-name":"kinect01",
+            "pass":"123",
+            "Todesk-id": "188233187",
+            "Todesk-pass": "s67524pf",
+            "Mac": "74-56-3C-66-96-E3"
         },
         "Kinect02": {
             "IP": "172.16.9.92",
             "OS": "Ubuntu22.04",
+            "user-name":"kinect02",
+            "pass":"123",
             "Todesk-id": "286102731",
             "Todesk-pass": "s3v56148",
             "Mac": "74:56:3c:63:cf:13",
@@ -30,6 +32,8 @@
         "Kinect03": {
             "IP": "172.16.9.91",
             "OS": "Ubuntu22.04",
+            "user-name":"kinect03",
+            "pass":"123",
             "Todesk-id": "699668393",
             "Todesk-pass": "4dbmjfj5",
             "Mac": "74:56:3c:63:cf:56",
@@ -39,6 +43,8 @@
         "Kinect04": {
             "IP": "172.16.9.90",
             "OS": "Ubuntu22.04",
+            "user-name":"kinect04",
+            "pass":"123",
             "Todesk-id": "425791797",
             "Todesk-pass": "qag4t4jh",
             "Mac": "74:56:3c:66:96:e8",
@@ -48,6 +54,8 @@
         "Kinect05": {
             "IP": "172.16.9.88",
             "OS": "Ubuntu22.04",
+            "user-name":"kinect05",
+            "pass":"123",
             "Todesk-id": "551770792",
             "Todesk-pass": "atq1e7kd",
             "Mac": "74:56:3c:66:96:7d",
