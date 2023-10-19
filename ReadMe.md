@@ -159,3 +159,31 @@ Hardware Settings https://learn.microsoft.com/zh-cn/azure/kinect-dk/hardware-spe
  1280x720              | 16:09   | MJPEG/YUY2/NV12 | 0、5、15、30       | 90°x59°                  
  4096x3072             | 4:03    | MJPEG           | 0、5、15          | 90°x74\.3°               
 
+
+# 分辨率-fps-带宽
+* 1280x720 30fps 950 MBps ✔️
+
+(1280x720x32x1.5)x30x6 = 972000 KBps = 949.21875 MBps
+
+* 1920x1080 30fps 2140 MBps ✔️
+
+(1920x1080x32x1.5)x30x6 = 2187000 KBps = 2135.7421875 MBps
+
+* 2560x1440 30fps 3800 MBps
+
+(2560x1440x32x1.5)x30x6= 3888000 KBps = 3796.875 MBps
+
+* 3840x2160 30fps 8550 MBps
+
+(3840x2160x32x1.5)x30x6= 8748000 KBps = 8542.96875 MBps
+
+* 4096x3072 15fps 6480 MBps
+
+(4096x3072x32x1.5)x15x6= 6635520 KBps = 6480 MBps
+
+* 2560x1440 15fps 1900 MBps
+
+(2560x1440x32x1.5)x15x6= 1944000 KBps = 1898.4925 MBps
+
+# 实际使用
+

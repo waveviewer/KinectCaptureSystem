@@ -332,8 +332,11 @@ namespace KinectDataCapture
                     CameraFPS = FPS.FPS30,
                     WiredSyncMode = WiredSyncMode.Subordinate
                 };
-                if(colorResolution == ColorResolution.R3072p || depthMode == DepthMode.WFOV_Unbinned){
+                if(colorResolution == ColorResolution.R1440p || depthMode == DepthMode.WFOV_Unbinned){
                     configurationSub.CameraFPS = FPS.FPS15;
+                }
+                if(colorResolution == ColorResolution.R3072p || colorResolution == ColorResolution.R2160p){
+                    configurationSub.CameraFPS = FPS.FPS5;
                 }
                 _device.StartCameras(configurationSub);
                 var calibration = _device.GetCalibration(configurationSub.DepthMode, configurationSub.ColorResolution);
@@ -520,8 +523,26 @@ namespace KinectDataCapture
                colorindex++;
                color.Dispose();
            }
+        }
 
-
+        private void PresentColour_MJPG(Capture capture)
+        {
+           
+           unsafe
+           {
+               Image color = capture.Color;
+               string filepath = string.Format("{0}{1}Colour_{2}_{3}.jpg", colorpath, System.IO.Path.DirectorySeparatorChar,SN, colorindex.ToString("D5"));
+               Memory<byte> memory = color.Memory;
+               IntPtr ptr = (IntPtr)memory.Pin().Pointer;
+               int writton;
+               FileStream file = new FileStream(filepath, FileMode.Create);
+               //encoder.Save(file);
+               WriteFile(file.SafeFileHandle.DangerousGetHandle(), ptr, (int)memory.Length, out writton, IntPtr.Zero);
+               file.Close();
+               //Marshal.FreeHGlobal(ptr);
+               colorindex++;
+               color.Dispose();
+           }
         }
 
         private void PresentIR(Capture capture)
